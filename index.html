@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LoveGift Lite - Trang chủ</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' x='6' font-size='48'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="Trang web mẫu giữ 2 tab: Trang chủ và Hỗ trợ">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <span class="logo">💖</span>
+            <span class="name">LoveGift</span>
+        </div>
+        <nav class="nav-tabs" role="tablist" aria-label="Điều hướng chính">
+            <button class="tab active" data-target="home" id="tab-home" aria-controls="home" aria-selected="true">🏠 Trang chủ</button>
+            <button class="tab" data-target="support" id="tab-support" aria-controls="support" aria-selected="false">🆘 Hỗ trợ</button>
+        </nav>
+    </header>
+
+    <main class="app-main">
+        <section id="home" role="tabpanel" aria-labelledby="tab-home">
+            <div class="hero">
+                <h1>Chào mừng đến với LoveGift</h1>
+                <p>Tạo lời chúc và món quà số thật nhanh chóng và ý nghĩa.</p>
+            </div>
+
+            <div class="card-grid">
+                <article class="card">
+                    <img src="images/vu-tru-yeu-thuong.png" alt="Vũ trụ yêu thương">
+                    <div class="card-body">
+                        <h3>Vũ Trụ Yêu Thương</h3>
+                        <p>Hiệu ứng vũ trụ lung linh với thông điệp yêu thương.</p>
+                        <div class="meta">
+                            <span class="price">Không có lưu ý</span>
+                            <button class="btn" onclick="openImageModal('vu-tru')">Xem</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="images/happy-birthday.jpg" alt="Happy Birthday">
+                    <div class="card-body">
+                        <h3>Happy Birthday</h3>
+                        <p>Món quà mừng sinh nhật đơn giản mà ấm áp.</p>
+                        <div class="meta">
+                            <span class="price">Coming Soon</span>
+                            <button class="btn" onclick="openImageModal('birthday')">Xem</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="images/thien-ha-tinh-yeu.png" alt="Thiên Hà Tình Yêu">
+                    <div class="card-body">
+                        <h3>Thiên Hà Tình Yêu</h3>
+                        <p>Không gian lấp lánh với trái tim nổi bật.</p>
+                        <div class="meta">
+                            <span class="price">Pass nhập là : 276605</span>
+                            <button class="btn" onclick="openImageModal('thien-ha')">Xem</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="support" class="hidden" role="tabpanel" aria-labelledby="tab-support">
+            <div class="section-heading">
+                <h2>Thông tin liên hệ</h2>
+                <p>Liên hệ với tôi qua các kênh sau:</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>Zalo</h3>
+                    <p class="contact-info">Dương Lê</p>
+                    <a href="https://zalo.me/0989022012" class="btn primary" target="_blank">Nhắn tin Zalo</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <p class="contact-info">duong11111111111@gmail.com</p>
+                    <a href="mailto:example@gmail.com" class="btn">Gửi email</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>Facebook</h3>
+                    <p class="contact-info">Coming Soon</p>
+                    <a href="https://facebook.com/example" class="btn" target="_blank">Nhắn tin Facebook</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Điện thoại</h3>
+                    <p class="contact-info">Coming Soon</p>
+                    <a href="tel:0123456789" class="btn">Gọi ngay</a>
+                </div>
+            </div>
+
+            <div class="contact-note">
+                <p>⏰ Thời gian làm việc: Thứ 2 - Thứ 6 (8:00 - 17:00)</p>
+                <p>📅 Thứ 7: 8:00 - 12:00</p>
+                <p>🔄 Thời gian phản hồi: Trong vòng 24 giờ</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Simple Image Display Modal -->
+    <div id="image-modal" class="modal hidden">
+        <div class="modal-content simple-modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Xem món quà</h2>
+                <button class="close-btn" onclick="closeImageModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="gift-display">
+                    <img id="modal-image" src="" alt="Gift Image">
+                    <div class="copy-instruction">
+                        <p id="modal-instruction">📋 Copy dán lên Google</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p>© 2025 LoveGift Lite</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <noscript>Trang web cần bật JavaScript để chuyển đổi giữa các tab.</noscript>
+</body>
+</html>
+
+
